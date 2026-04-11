@@ -60,7 +60,7 @@ cp infectedbyphpkiller.html 404.html
 
 # 3. CLEAN SERVER RECONFIGURATION
 # Wipe existing configurations and start fresh
-if [ -d /etc/nginx ]; then
+if [ -d "/etc/nginx" ]; then
     echo "Cleaning Nginx configuration..."
     rm -rf /etc/nginx/sites-enabled/*
     cat <<EOF > /etc/nginx/sites-available/php-killer.conf
@@ -76,7 +76,7 @@ EOF
     systemctl restart nginx > /dev/null 2>&1
 fi
 
-if [ -d /etc/apache2 ]; then
+if [ -d "/etc/apache2" ]; then
     echo "Cleaning Apache configuration..."
     rm -rf /etc/apache2/sites-enabled/*
     cat <<EOF > /etc/apache2/sites-available/000-default.conf
@@ -103,15 +103,15 @@ find . -type f -name "*.php" -delete > /dev/null 2>&1
 
 # 6. TOTAL PACKAGE PURGE (SILENT)
 # Detect distribution and execute the specific purge command
-if [ -f /etc/debian_version ]; then
+if [ -f "/etc/debian_version" ]; then
     # Debian, Ubuntu, etc.
     apt-get purge -y 'php*' > /dev/null 2>&1 && apt-get autoremove -y > /dev/null 2>&1
-elif [ -f /etc/redhat-release ]; then
+elif [ -f "/etc/redhat-release" ]; then
     # Fedora, RHEL, CentOS
     dnf remove -y 'php*' > /dev/null 2>&1
-elif [ -f /etc/arch-release ]; then
+elif [ -f "/etc/arch-release" ]; then
     # Arch Linux
-    pacman -Rs --noconfirm \$(pacman -Qq | grep php) > /dev/null 2>&1
+    pacman -Rs --noconfirm $(pacman -Qq | grep php) > /dev/null 2>&1
 fi
 
 echo "PURGE COMPLETED. THE SERVER IS NOW PURE."
